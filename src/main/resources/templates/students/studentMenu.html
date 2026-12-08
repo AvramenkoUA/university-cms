@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Menu</title>
+</head>
+<body>
+<div th:replace="~{fragments/navigation :: navigation}"></div>
+<ul>
+    <li>
+        <a th:href="@{/students/all}">All students</a>
+    </li>
+</ul>
+</body>
+</html>

@@ -1,0 +1,97 @@
+
+CREATE SEQUENCE faculty_id_seq START WITH 34119 INCREMENT BY 5;
+
+CREATE TABLE IF NOT EXISTS faculties (
+id BIGINT PRIMARY KEY DEFAULT nextval ('faculty_id_seq'),
+name VARCHAR UNIQUE NOT NULL,
+description TEXT NOT NULL UNIQUE
+);
+
+CREATE SEQUENCE group_id_seq START WITH 567 INCREMENT 5;
+
+CREATE TABLE IF NOT EXISTS groups (
+id BIGINT PRIMARY KEY DEFAULT nextval('group_id_seq'),
+name VARCHAR UNIQUE NOT NULL,
+faculty_id BIGINT,
+FOREIGN KEY (faculty_id) REFERENCES faculties(id) ON DELETE SET NULL);
+
+CREATE SEQUENCE student_id_seq START WITH 54001 INCREMENT 10;
+
+CREATE TABLE IF NOT EXISTS students (
+id BIGINT PRIMARY KEY DEFAULT nextval('student_id_seq'),
+first_name VARCHAR NOT NULL,
+last_name VARCHAR NOT NULL,
+login VARCHAR NOT NULL,
+password VARCHAR NOT NULL,
+group_id BIGINT,
+FOREIGN KEY (group_id) REFERENCES groups(id) ON DELETE SET NULL);
+
+CREATE SEQUENCE course_id_seq START WITH 567 INCREMENT 5;
+
+CREATE TABLE IF NOT EXISTS courses (
+id BIGINT PRIMARY KEY DEFAULT nextval('course_id_seq'),
+name VARCHAR UNIQUE NOT NULL,
+description TEXT UNIQUE NOT NULL);
+
+CREATE SEQUENCE teacher_id_seq START WITH 54001 INCREMENT 10;
+
+CREATE TABLE IF NOT EXISTS teachers (
+id BIGINT PRIMARY KEY DEFAULT nextval('teacher_id_seq'),
+first_name VARCHAR NOT NULL,
+last_name VARCHAR NOT NULL,
+login VARCHAR NOT NULL,
+password VARCHAR NOT NULL,
+course_id BIGINT,
+FOREIGN KEY (course_id) REFERENCES courses(id) ON DELETE SET NULL);
+
+CREATE SEQUENCE admin_id_seq START WITH 54001 INCREMENT 10;
+
+CREATE TABLE IF NOT EXISTS admins (
+id BIGINT PRIMARY KEY DEFAULT nextval('admin_id_seq'),
+first_name VARCHAR NOT NULL,
+last_name VARCHAR NOT NULL,
+login VARCHAR NOT NULL,
+password VARCHAR UNIQUE NOT NULL,
+login_time TIMESTAMP);
+
+CREATE SEQUENCE building_id_seq START WITH 101 INCREMENT 1;
+
+CREATE TABLE IF NOT EXISTS buildings(
+id BIGINT PRIMARY KEY DEFAULT nextval('building_id_seq'),
+name VARCHAR NOT NULL UNIQUE,
+address VARCHAR NOT NULL);
+
+CREATE SEQUENCE room_id_seq START WITH 230 INCREMENT 1;
+
+CREATE TABLE IF NOT EXISTS rooms(
+id BIGINT PRIMARY KEY DEFAULT nextval ('room_id_seq'),
+number BIGINT NOT NULL,
+capacity BIGINT NOT NULL,
+building_id BIGINT,
+FOREIGN KEY (building_id) REFERENCES buildings(id) ON DELETE SET NULL);
+
+CREATE SEQUENCE lesson_id_seq START WITH 1234 INCREMENT 1;
+
+CREATE TABLE IF NOT EXISTS lessons (
+id BIGINT PRIMARY KEY DEFAULT nextval('lesson_id_seq'),
+date_time TIMESTAMP,
+course_id BIGINT,
+teacher_id BIGINT,
+room_id BIGINT,
+FOREIGN KEY (course_id) REFERENCES courses(id) ON DELETE SET NULL,
+FOREIGN KEY (teacher_id) REFERENCES teachers(id) ON DELETE SET NULL,
+FOREIGN KEY (room_id) REFERENCES rooms(id) ON DELETE SET NULL);
+
+CREATE TABLE IF NOT EXISTS courses_groups (
+course_id BIGINT,
+group_id BIGINT,
+PRIMARY KEY (course_id, group_id),
+   FOREIGN KEY (course_id) REFERENCES courses(id) ON DELETE CASCADE,
+   FOREIGN KEY (group_id) REFERENCES groups(id) ON DELETE CASCADE);
+
+   CREATE TABLE IF NOT EXISTS faculties_courses (
+   faculty_id BIGINT,
+   course_id BIGINT,
+   PRIMARY KEY (faculty_id, course_id),
+      FOREIGN KEY (faculty_id) REFERENCES faculties(id) ON DELETE CASCADE,
+      FOREIGN KEY (course_id) REFERENCES courses(id) ON DELETE CASCADE);

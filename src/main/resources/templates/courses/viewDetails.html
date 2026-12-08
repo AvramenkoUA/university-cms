@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link rel="stylesheet"
+          th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}">
+    <meta charset="UTF-8">
+    <title>Course details</title>
+</head>
+<body>
+<div th:replace="~{fragments/navigation :: navigation}"></div>
+
+<div th:if="${success}"
+     class="alert alert-success"
+     role="alert"
+     th:text="${success}">
+</div>
+<table class="table">
+    <thead>
+    <p th:text="${course.id}"></p>
+    <p th:text="${course.name}"></p>
+    <p th:text="${course.description}"></p>
+    </thead>
+    <tbody>
+    <th>FACULTIES NAMES</th>
+    <tr>
+        <form th:action="@{/courses/add-faculty-to-course-panel}" method="get">
+            <input type="hidden"
+                   name="courseId"
+                   th:value="${course.id}">
+            <button type="submit">add faculties</button>
+        </form>
+    </tr>
+    <tr th:each="faculty :${course.faculties}">
+        <td th:text="${faculty.name}"></td>
+        <td>
+            <form th:action="@{/courses/delete-faculty-from-course}" method="post">
+                <input type="hidden"
+                       name="facultyId"
+                       th:value="${faculty.id}">
+                <input type="hidden"
+                       name="courseId"
+                       th:value="${course.id}">
+                <button type="submit">delete</button>
+            </form>
+        </td>
+    </tr>
+    <th>GROUPS NAMES</th>
+    <tr th:each="group :${course.groups}">
+        <td th:text="${group.name}"></td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

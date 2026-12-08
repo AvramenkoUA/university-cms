@@ -1,0 +1,31 @@
+# University Schedule Project — Features
+
+## Feature 1: Admin Management Flow
+
+Given User `A` logged in with `ADMIN` role:
+
+- User `A` should be able to list all Students, Courses, Groups, Faculties, Lessons, Buildings, Rooms, and Teachers.
+- User `A` should be able to view detailed information about any Student, Course, Group, Faculty, Lesson, Building, Room, and Teacher.
+- User `A` should be able to create Students, Courses, Groups, Faculties, Lessons, Buildings, Rooms, and Teachers.
+- User `A` should be able to update Students, Courses, Groups, Faculties, Lessons, Buildings, Rooms, and Teachers.
+- User `A` should be able to delete Students, Courses, Groups, Faculties, Lessons, Buildings, Rooms, and Teachers.
+
+## Feature 2: Teacher Management Flow
+
+Given User `B` logged in with `TEACHER` role:
+
+- User `B` should be able to list all Students, Courses, Groups, Faculties, Lessons, Buildings, Rooms, and Teachers.
+- User `B` should be able to view detailed information about Students, Courses, Groups, Faculties, Lessons, Buildings, and Rooms.
+- User `B` should not be able to view detailed information about other Teachers.
+- User `B` should not be able to create, update, or delete Students, Courses, Groups, Faculties, Lessons, Buildings, Rooms, or Teachers.
+
+## Feature 3: Student Management Flow
+
+Given User `C` logged in with `STUDENT` role:
+
+- User `C` should be able to list all Courses, Groups, Faculties, Lessons, Buildings, and Rooms.
+- User `C` should be able to view detailed information about Courses, Faculties, Lessons, Buildings, and Rooms.
+- User `C` should be able to view detailed information about their own Group.
+- User `C` should not be able to list Students or Teachers.
+- User `C` should not be able to view detailed information about Students, Teachers, or other Groups.
+- User `C` should not be able to create, update, or delete Students, Courses, Groups, Faculties, Lessons, Buildings, Rooms, or Teachers.

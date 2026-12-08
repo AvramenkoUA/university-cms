@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link rel="stylesheet"
+          th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}">
+    <meta charset="UTF-8">
+    <title>All Users</title>
+</head>
+<body>
+<div th:replace="~{fragments/navigation :: navigation}"></div>
+
+<div
+        th:if="${error}"
+        class="alert alert-danger"
+        role="alert"
+        th:text="${error}"
+></div>
+
+<table class="table">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>FIRST NAME</th>
+        <th>LAST NAME</th>
+        <th>LOGIN</th>
+        <th>ROLE</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each=" user : ${users}">
+        <td th:text="${user.id}"></td>
+        <td th:text="${user.firstName}"></td>
+        <td th:text="${user.lastName}"></td>
+        <td th:text="${user.login}"></td>
+        <td th:text="${user.role}"></td>
+        <td>
+            <form th:action="@{/users/change-role}" method="post">
+                <input type="hidden"
+                       name="userId"
+                       th:value="${user.id}">
+                <select name="role">
+                    <option value="STUDENT"
+                            th:selected="${user.role.name() == 'STUDENT'}">STUDENT
+                    </option>
+                    <option value="TEACHER"
+                            th:selected="${user.role.name() == 'TEACHER'}">TEACHER
+                    </option>
+                    <option value="ADMIN"
+                            th:selected="${user.role.name() == 'ADMIN'}">ADMIN
+                    </option>
+                    <option value="NO_ROLE"
+                            th:selected="${user.role.name() == 'NO_ROLE'}">NO_ROLE
+                    </option>
+                </select>
+                <button type="submit">SAVE</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

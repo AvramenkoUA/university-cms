@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <link rel="stylesheet"
+          th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}">
+    <meta charset="UTF-8">
+    <title>Main Menu</title>
+</head>
+<body>
+<nav th:fragment="mainMenu">
+    <h1>Welcome to University schedule</h1>
+    <ul>
+        <li>
+            <a th:href="@{/courses}">Courses</a>
+        </li>
+        <li>
+            <a th:href="@{/students}">Students</a>
+        </li>
+        <li>
+            <a th:href="@{/groups}">Groups</a>
+        </li>
+        <li>
+            <a th:href="@{/faculties}">Faculties</a>
+        </li>
+        <li>
+            <a th:href="@{/lessons}">Lessons</a>
+        </li>
+        <li>
+            <a th:href="@{/rooms}">Rooms</a>
+        </li>
+        <li>
+            <a th:href="@{/buildings}">Buildings</a>
+        </li>
+        <li>
+            <a th:href="@{/teachers}"
+            sec:authorize="hasRole('ADMIN')">Teachers</a>
+        </li>
+        <li>
+            <a th:href="@{/admins}"
+               sec:authorize="hasRole('ADMIN')">Admins
+            </a>
+        </li>
+        <li>
+            <a th:href="@{/users}"
+               sec:authorize="hasRole('ADMIN')">Users</a>
+        </li>
+    </ul>
+</nav>
+</body>
+</html>

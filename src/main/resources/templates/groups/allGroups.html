@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link rel="stylesheet"
+          th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}">
+    <meta charset="UTF-8">
+    <title>All Groups</title>
+</head>
+<body>
+<div th:replace="~{fragments/navigation :: navigation}"></div>
+<table class="table">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>NAME</th>
+        <th>FACULTY_ID</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="group : ${groups}">
+        <td th:text="${group.id}"></td>
+        <td th:text="${group.name}"></td>
+        <td th:text="${group.faculty != null ? group.faculty.id : 'No faculty'}"></td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

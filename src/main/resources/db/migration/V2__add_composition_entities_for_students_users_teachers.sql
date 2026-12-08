@@ -1,0 +1,38 @@
+
+ALTER TABLE lessons DROP CONSTRAINT lessons_teacher_id_fkey;
+
+DROP TABLE teachers;
+DROP TABLE students;
+
+DROP SEQUENCE student_id_seq;
+DROP SEQUENCE teacher_id_seq;
+
+CREATE SEQUENCE user_id_seq START WITH 1 INCREMENT 1;
+
+CREATE TABLE IF NOT EXISTS users (
+id BIGINT PRIMARY KEY DEFAULT nextval('user_id_seq'),
+first_name VARCHAR NOT NULL,
+last_name VARCHAR NOT NULL,
+login VARCHAR UNIQUE NOT NULL,
+password VARCHAR NOT NULL);
+
+CREATE SEQUENCE student_id_seq START WITH 1 INCREMENT 1;
+
+CREATE TABLE IF NOT EXISTS students (
+id BIGINT PRIMARY KEY DEFAULT nextval('student_id_seq'),
+group_id BIGINT,
+user_id BIGINT UNIQUE NOT NULL,
+FOREIGN KEY (group_id) REFERENCES groups(id) ON DELETE SET NULL,
+FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE);
+
+CREATE SEQUENCE teacher_id_seq START WITH 1 INCREMENT 1;
+
+CREATE TABLE IF NOT EXISTS teachers (
+id BIGINT PRIMARY KEY DEFAULT nextval('teacher_id_seq'),
+course_id BIGINT,
+user_id BIGINT UNIQUE NOT NULL,
+FOREIGN KEY (course_id) REFERENCES courses(id) ON DELETE SET NULL,
+FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE);
+
+ALTER TABLE lessons ADD CONSTRAINT lessons_teacher_id_fkey
+FOREIGN KEY (teacher_id) REFERENCES teachers(id) ON DELETE SET NULL;
